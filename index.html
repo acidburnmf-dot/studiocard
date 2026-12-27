@@ -312,25 +312,7 @@ footer{border-top:1px solid var(--linea);padding-block:40px 56px;color:var(--ten
       <h2>Scrivici cosa ti serve</h2>
       <p class="intro">Raccontaci l'attività e quante tessere vuoi. Prima di stampare ricevi sempre l'anteprima da approvare.</p>
     </div>
-    <form id="modulo" novalidate>
-      <div class="campo"><label for="attivita">Nome dell'attività</label><input type="text" id="attivita" name="attivita" autocomplete="organization" required></div>
-      <fieldset class="campo"><legend>Cosa ti serve</legend>
-        <div class="scelte">
-          <label><input type="radio" name="prodotto" value="Tessere NFC" checked><span>Tessere NFC</span></label>
-          <label><input type="radio" name="prodotto" value="Biglietti da visita di carta"><span>Biglietti di carta</span></label>
-          <label><input type="radio" name="prodotto" value="Tessere NFC e biglietti di carta"><span>Tutti e due</span></label>
-        </div>
-      </fieldset>
-      <div class="campo"><label for="quanti">Quanti pezzi, circa</label>
-        <select id="quanti" name="quanti"><option>Non lo so ancora</option><option>Fino a 50</option><option>Da 50 a 100</option><option>Da 100 a 200</option><option>Più di 200</option></select></div>
-      <div class="campo"><label for="contatto">Come ti ricontattiamo</label><input type="text" id="contatto" name="contatto" autocomplete="email" placeholder="Email o numero di telefono" required></div>
-      <div class="campo"><label for="note">Note (facoltativo)</label><textarea id="note" name="note"></textarea></div>
-      <div class="invio">
-        <button class="bt bt-foil" type="submit">Prepara la mail</button>
-        <p class="aiuto">Si apre il tuo programma di posta con il messaggio già scritto: controllalo e premi Invia.</p>
-      </div>
-      <p id="stato" role="status" aria-live="polite"></p>
-    </form>
+    <div id="scrivi"><div class="invio"><a class="bt bt-foil" href="mailto:acidburn.mf+ordini@gmail.com?subject=Richiesta%20Studio%20Card">Scrivici una mail</a></div><p class="intro">Oppure scrivi a <a href="mailto:acidburn.mf+ordini@gmail.com?subject=Richiesta%20Studio%20Card" style="color:inherit">acidburn.mf+ordini@gmail.com</a></p></div>
   </div>
 </section>
 </main>
@@ -342,25 +324,6 @@ footer{border-top:1px solid var(--linea);padding-block:40px 56px;color:var(--ten
   </div>
 </footer>
 
-<script>
-(function(){
-  /* CAMBIA QUI: l'indirizzo email che riceve le richieste (per esempio il tuo Gmail con +ordini) */
-  var EMAIL_ORDINI = "acidburn.mf+ordini@gmail.com";
-  var f = document.getElementById("modulo"), stato = document.getElementById("stato");
-  f.addEventListener("submit", function(e){
-    e.preventDefault();
-    var nome = f.attivita.value.trim(), contatto = f.contatto.value.trim();
-    if(!nome || !contatto){ stato.textContent = "Scrivi il nome dell'attività e come ti possiamo ricontattare."; (nome ? f.contatto : f.attivita).focus(); return; }
-    if(EMAIL_ORDINI.indexOf("@") < 0){ stato.textContent = "Il modulo non è ancora collegato a un indirizzo email."; return; }
-    var prodotto = f.querySelector("input[name=prodotto]:checked").value;
-    var righe = ["Buongiorno,", "", "vorrei informazioni per: " + prodotto + ".", "Attività: " + nome, "Quanti pezzi, circa: " + f.quanti.value, "Contatto: " + contatto];
-    if(f.note.value.trim()){ righe.push("", f.note.value.trim()); }
-    righe.push("", "Grazie");
-    location.href = "mailto:" + EMAIL_ORDINI + "?subject=" + encodeURIComponent("Richiesta Studio Card: " + nome) + "&body=" + encodeURIComponent(righe.join("\n"));
-    stato.textContent = "Ho aperto il tuo programma di posta. Controlla il messaggio e premi Invia.";
-  });
-})();
-</script>
 <script id="mina-stili">(function(){function m(f){var s=f.parentNode,W=s.clientWidth,H=s.clientHeight,h=763;try{var d=f.contentDocument;f.style.height="763px";h=Math.max(763,d.querySelector("main").scrollHeight)}catch(e){}var k=Math.min(W/390,H/h);f.style.height=h+"px";f.style.transform="scale("+k+")";f.style.marginLeft=(W-390*k)/2+"px";f.parentNode.style.background=f.style.background}var a=[].slice.call(document.querySelectorAll("iframe.mina-stile"));function t(){a.forEach(m)}a.forEach(function(f){f.addEventListener("load",t)});addEventListener("resize",t);addEventListener("load",t);t()})();</script>
 </body>
 </html>
